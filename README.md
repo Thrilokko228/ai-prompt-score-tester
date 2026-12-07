@@ -1,8 +1,8 @@
 ---
 title: AI Prompt Score Tester
 emoji: 📊
-colorFrom: emerald
-colorTo: teal
+colorFrom: green
+colorTo: blue
 sdk: gradio
 sdk_version: 6.33.0
 app_file: app.py
