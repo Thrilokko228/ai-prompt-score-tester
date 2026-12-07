@@ -36,7 +36,7 @@ class PromptOptimizerModule:
     ) -> dict[str, Any]:
         cleaned = validate_prompt_input(prompt_text)
         chosen_mode = mode if mode in OPTIMIZATION_MODES else "Improve my prompt"
-        chosen_model = model_name or self.db.get_setting("gemini_model", "gemini-2.5-flash")
+        chosen_model = model_name or self.db.get_setting("gemini_model", "gemini-3.5-flash-lite")
 
         system_instruction = (
             "You are a Senior Prompt Optimization Engineer. Transform the user's prompt according to the requested "

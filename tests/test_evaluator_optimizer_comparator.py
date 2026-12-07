@@ -24,7 +24,7 @@ class _StubGemini:
                 "alternative_versions": ["Alt 1 concise", "Alt 2 detailed", "Alt 3 creative"],
                 "preserved_intent_note": "Original intent preserved.",
                 "key_changes": ["Added output structure"],
-                "_model_used": model_name or "gemini-2.5-flash",
+                "_model_used": model_name or "gemini-3.5-flash-lite",
             }
         base = 17 if "Prompt A" in user_prompt or self.counter == 1 else 14
         return {

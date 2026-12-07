@@ -56,7 +56,7 @@ class PromptEvaluatorModule:
             f"Prompt to Evaluate:\n\"\"\"\n{cleaned}\n\"\"\""
         )
 
-        chosen_model = model_name or self.db.get_setting("gemini_model", "gemini-2.5-flash")
+        chosen_model = model_name or self.db.get_setting("gemini_model", "gemini-3.5-flash-lite")
         raw_result = self.gemini.generate_structured_json(
             system_instruction=system_instruction,
             user_prompt=user_payload,

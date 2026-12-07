@@ -26,13 +26,13 @@ def test_missing_key_and_api_failure(monkeypatch: pytest.MonkeyPatch) -> None:
     svc2 = GeminiClientService(api_key="test-key")
     fake_models = SimpleNamespace(
         generate_content=lambda **kw: SimpleNamespace(text='{"ok": true}'),
-        list=lambda: [SimpleNamespace(name="models/gemini-2.5-flash")],
+        list=lambda: [SimpleNamespace(name="models/gemini-3.5-flash-lite")],
     )
     monkeypatch.setattr(svc2, "_create_client", lambda: (SimpleNamespace(models=fake_models), SimpleNamespace(GenerateContentConfig=lambda **kw: kw)))
 
     conn = svc2.test_connection()
     assert conn["connected"] is True
-    assert "gemini-2.5-flash" in conn["models"]
+    assert "gemini-3.5-flash-lite" in conn["models"]
 
     res = svc2.generate_structured_json(system_instruction="sys", user_prompt="usr")
     assert res["ok"] is True

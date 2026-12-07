@@ -19,7 +19,7 @@ def test_db_storage_search_favorites_and_delete(tmp_path: Path) -> None:
         category_scores={"Clarity": 17, "Specificity": 16, "Context": 16, "Completeness": 16, "Instruction quality": 17},
         result={"overall_score": 82},
         optimized_prompt="Optimized SaaS headline prompt",
-        model_name="gemini-2.5-flash",
+        model_name="gemini-3.5-flash-lite",
     )
     assert db.toggle_favorite(eid) is True
     assert len(db.list_evaluations(search="SaaS", category="Marketing content", favorites_only=True)) == 1
@@ -42,7 +42,7 @@ def test_csv_export_and_app_startup(tmp_path: Path) -> None:
         category_scores={"Clarity": 15, "Specificity": 15, "Context": 15, "Completeness": 15, "Instruction quality": 15},
         result={"overall_score": 75},
         optimized_prompt="Optimized test prompt",
-        model_name="gemini-2.5-flash",
+        model_name="gemini-3.5-flash-lite",
     )
     ana = AnalyticsModule(db)
     csv_path = ana.export_evaluations_csv()

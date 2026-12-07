@@ -198,6 +198,7 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
                             )
                         with gr.Row():
                             ev_btn = gr.Button("Evaluate Prompt", variant="primary")
+                            ev_fill_sample_btn = gr.Button("Fill Sample Data")
                             ev_fav_btn = gr.Button("★ Toggle Favorite")
                             ev_send_opt_btn = gr.Button("Send to Optimizer")
                         ev_status = gr.Markdown("Select a category & profile, then click **Evaluate Prompt**.")
@@ -216,6 +217,7 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
                     opt_mode = gr.Dropdown(choices=OPTIMIZATION_MODES, value="Improve my prompt", label="Optimization Mode")
                     opt_category = gr.Dropdown(choices=PROMPT_CATEGORIES, value="General AI instructions", label="Target Category")
                     opt_btn = gr.Button("Optimize & Generate 3 Alternatives", variant="primary")
+                    opt_fill_sample_btn = gr.Button("Fill Sample Data")
                 opt_status = gr.Markdown("")
                 with gr.Row():
                     opt_alt1 = gr.Textbox(label="Alternative Version 1", lines=4)
@@ -242,6 +244,7 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
                     cmp_category = gr.Dropdown(choices=PROMPT_CATEGORIES, value="General AI instructions", label="Category")
                     cmp_profile = gr.Dropdown(choices=list(SCORING_PROFILES.keys()), value="General-Purpose", label="Shared Scoring Profile")
                     cmp_btn = gr.Button("Compare Prompts", variant="primary")
+                    cmp_fill_sample_btn = gr.Button("Fill Sample Data")
                 cmp_rec_md = gr.Markdown("")
                 with gr.Row():
                     cmp_bar_plot = gr.Plot(value=_empty_fig("Category Comparison", "Run a comparison to view category charts."))
@@ -319,7 +322,7 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
                 with gr.Row():
                     set_model = gr.Dropdown(
                         choices=DEFAULT_TEXT_MODELS,
-                        value=settings.get("gemini_model", "gemini-2.5-flash"),
+                        value=settings.get("gemini_model", "gemini-3.5-flash-lite"),
                         allow_custom_value=True,
                         label="Gemini Model",
                     )
@@ -394,6 +397,16 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
             outputs=[opt_input, opt_category, main_tabs],
         )
 
+        ev_fill_sample_btn.click(
+            lambda: (
+                "Act as a senior product marketing strategist. Write a 120-word launch email for our AI analytics platform targeting SaaS operations leads. Include 3 bulleted time-saving benefits and a clear low-friction CTA.",
+                "Marketing content",
+                "General-Purpose",
+                "Sample prompt loaded into Evaluator.",
+            ),
+            outputs=[ev_prompt, ev_category, ev_profile, ev_status],
+        )
+
         def _run_optimize(prompt: str, mode: str, cat: str):
             try:
                 res = svc.optimizer.optimize(prompt_text=prompt, mode=mode, category=cat)
@@ -425,6 +438,16 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
             outputs=[opt_primary, opt_alt1, opt_alt2, opt_alt3, opt_status, opt_notes_md, opt_history_df],
         )
 
+        opt_fill_sample_btn.click(
+            lambda: (
+                "Write a good product description for wireless headphones for runners.",
+                "Make it more detailed",
+                "Product descriptions",
+                "Sample prompt loaded into Optimizer.",
+            ),
+            outputs=[opt_input, opt_mode, opt_category, opt_status],
+        )
+
         def _run_compare(pa: str, pb: str, pc: str, cat: str, prof: str):
             try:
                 comp = svc.comparator.compare(prompt_a=pa, prompt_b=pb, prompt_c=pc, category=cat, profile=prof)
@@ -452,6 +475,18 @@ def create_app(services: PromptTesterServices | None = None) -> tuple[gr.Blocks,
             _run_compare,
             inputs=[cmp_a, cmp_b, cmp_c, cmp_category, cmp_profile],
             outputs=[cmp_rec_md, cmp_bar_plot, cmp_radar_plot, cmp_table],
+        )
+
+        cmp_fill_sample_btn.click(
+            lambda: (
+                "Write a marketing email about our new fitness app.",
+                "Act as a growth copywriter. Write a 100-word launch email for busy professionals highlighting 15-minute guided workouts and a 14-day free trial CTA.",
+                "Draft a warm, scannable launch email (<120 words) for our fitness app targeting remote workers, opening with a desk-fatigue hook and ending with a single trial button.",
+                "Marketing content",
+                "General-Purpose",
+                "Sample Prompt A, B, and C loaded. Click **Compare Prompts**.",
+            ),
+            outputs=[cmp_a, cmp_b, cmp_c, cmp_category, cmp_profile, cmp_rec_md],
         )
 
         tpl_cat.change(
