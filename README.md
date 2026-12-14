@@ -110,17 +110,3 @@ git push -u origin main
 ```
 
 ---
-
-## Hugging Face Spaces Deployment
-
-Target Space: `https://huggingface.co/spaces/thrilokkotapati/ai-prompt-score-tester`
-
-1. Create a new **Gradio** Space named `ai-prompt-score-tester` at `https://huggingface.co/thrilokkotapati`.
-2. Push this repository:
-```bash
-git remote add hf https://huggingface.co/spaces/thrilokkotapati/ai-prompt-score-tester
-git push hf main
-```
-3. In **Space Settings → Variables and secrets**, add Secret `GEMINI_API_KEY`.
-4. *(Optional)* Enable **Persistent Storage** (`/data`) so SQLite history, prompt versions, and comparisons persist across Space restarts.
-5. Verify in **Settings → Test Gemini API & Discover Models**.
